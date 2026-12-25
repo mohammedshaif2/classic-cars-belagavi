@@ -17,6 +17,11 @@ export default function CRMPage() {
   const [openLead, setOpenLead] = useState(false)
   const [openDrive, setOpenDrive] = useState(false)
   const [error, setError] = useState('')
+  const [todayStr, setTodayStr] = useState('')
+
+  useEffect(() => {
+    setTodayStr(new Date().toISOString().slice(0, 10))
+  }, [])
 
   const [leadForm, setLeadForm] = useState({
     customer_name: '',
@@ -125,10 +130,11 @@ export default function CRMPage() {
     setOpenDrive(false)
   }
 
-  const todayStr = new Date().toISOString().slice(0, 10)
-  const dueToday = leads.filter(
-    (l) => l.follow_up_date === todayStr && l.status !== 'Converted' && l.status !== 'Lost'
-  )
+  const dueToday = todayStr
+    ? leads.filter(
+        (l) => l.follow_up_date === todayStr && l.status !== 'Converted' && l.status !== 'Lost'
+      )
+    : []
   const shownLeads = tab === 'today' ? dueToday : leads
 
   return (
@@ -270,7 +276,9 @@ export default function CRMPage() {
                       <td>
                         <span
                           className={
-                            l.temperature === 'Hot' ? 'text-red-400 text-xs' : 'text-amber-400 text-xs'
+                            l.temperature === 'Hot'
+                              ? 'text-red-400 text-xs'
+                              : 'text-amber-400 text-xs'
                           }
                         >
                           🔥 {l.temperature}
@@ -359,7 +367,6 @@ export default function CRMPage() {
           </div>
         )}
 
-        {/* Add new lead modal — Notes removed & button aligned */}
         {openLead && (
           <div className="modal-overlay fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-end md:items-center justify-center md:p-4">
             <div className="modal-panel glass-card w-full md:max-w-lg max-h-[92dvh] overflow-y-auto rounded-t-2xl md:rounded-2xl p-5 space-y-4">
@@ -520,7 +527,6 @@ export default function CRMPage() {
                   </div>
                 </div>
 
-                {/* Aligned footer buttons */}
                 <div className="flex items-center justify-end gap-2 pt-3 border-t border-white/10">
                   <button
                     type="button"
@@ -541,7 +547,6 @@ export default function CRMPage() {
           </div>
         )}
 
-        {/* Schedule Test Drive modal */}
         {openDrive && (
           <div className="modal-overlay fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-end md:items-center justify-center md:p-4">
             <div className="modal-panel glass-card w-full md:max-w-md rounded-t-2xl md:rounded-2xl p-5 space-y-4">

@@ -1,5 +1,5 @@
 'use client'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Wrench, FileText } from 'lucide-react'
 import { supabase, isSupabaseConfigured } from '@/lib/supabase'
 
@@ -26,7 +26,7 @@ export default function ServiceExpenseForm({
   const [details, setDetails] = useState('')
   const [cost, setCost] = useState('')
   const [status, setStatus] = useState('Completed')
-  const [date, setDate] = useState(new Date().toISOString().slice(0, 10))
+  const [date, setDate] = useState('')
   const [odometer, setOdometer] = useState(String(defaultOdometer || ''))
   const [workshop, setWorkshop] = useState('')
   const [notes, setNotes] = useState('')
@@ -34,8 +34,14 @@ export default function ServiceExpenseForm({
   // Expense fields
   const [category, setCategory] = useState('Transport')
   const [expenseAmount, setExpenseAmount] = useState('')
-  const [expenseDate, setExpenseDate] = useState(new Date().toISOString().slice(0, 10))
+  const [expenseDate, setExpenseDate] = useState('')
   const [expenseNote, setExpenseNote] = useState('')
+
+  useEffect(() => {
+    const today = new Date().toISOString().slice(0, 10)
+    setDate(today)
+    setExpenseDate(today)
+  }, [])
 
   const categories = [
     'Transport',
